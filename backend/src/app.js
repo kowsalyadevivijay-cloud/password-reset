@@ -11,7 +11,7 @@ app.use(express.json());
 app.use(cors({ origin: process.env.CLIENT_URL }));
 
 app.get('/', (req, res) => {
-  res.send('Password reset API is running');
+  res.send('Password reset API is running great!!');
 });
 
 app.use('/api/auth', authRoutes);
