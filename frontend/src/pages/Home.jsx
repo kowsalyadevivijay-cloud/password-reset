@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 function Home() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-
+// small 3D tilt effect when mouse moves over the card
   function handleMove(e) {
     const box = e.currentTarget.getBoundingClientRect();
     const offsetX = e.clientX - box.left;

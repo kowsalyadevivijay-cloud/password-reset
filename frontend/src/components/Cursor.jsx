@@ -4,7 +4,7 @@ function Cursor({ dotRef, ringRef }) {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="position-fixed top-0 start-0 rounded-circle d-none d-md-block pointer-events-none"
+        className="position-fixed top-0 start-0 rounded-circle d-none d-lg-block pointer-events-none"
         style={{
           zIndex: 50,
           width: 36,
@@ -19,7 +19,7 @@ function Cursor({ dotRef, ringRef }) {
       <div
         ref={dotRef}
         aria-hidden="true"
-        className="position-fixed top-0 start-0 rounded-circle d-none d-md-block pointer-events-none"
+        className="position-fixed top-0 start-0 rounded-circle d-none d-lg-block pointer-events-none"
         style={{
           zIndex: 50,
           width: 6,

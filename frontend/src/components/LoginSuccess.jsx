@@ -1,3 +1,4 @@
+// Check token validity as soon as the reset page loads
 function LoginSuccess({ email, userName, onContinue }) {
   return (
     <div role="status" aria-live="polite" className="d-flex flex-column align-items-center py-2 text-center">

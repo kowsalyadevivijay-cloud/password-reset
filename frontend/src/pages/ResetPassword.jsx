@@ -9,7 +9,7 @@ import GoldButton from '../components/GoldButton';
 
 function PadlockIcon() {
   return (
-    <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
       <defs>
         <linearGradient id="lockGold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#fae0c3" />
@@ -40,8 +40,8 @@ function ResetBadge({ status }) {
         background: 'radial-gradient(circle at 35% 28%, #4c3b6e, #2b2147 68%, #18122b)',
       }}
     >
-      {status === 'checking' && <i className="bi bi-hourglass-split text-light" style={{ fontSize: 36 }} aria-hidden="true" />}
-      {status === 'invalid' && <i className="bi bi-x-circle text-danger" style={{ fontSize: 38 }} aria-hidden="true" />}
+      {status === 'checking' && <i className="bi bi-hourglass-split text-light" style={{ fontSize: 34 }} aria-hidden="true" />}
+      {status === 'invalid' && <i className="bi bi-x-circle text-danger" style={{ fontSize: 36 }} aria-hidden="true" />}
       {status === 'valid' && <PadlockIcon />}
     </Badge>
   );
@@ -61,16 +61,17 @@ function ResetPassword() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Check token validity as soon as the reset page loads
   useEffect(() => {
-    let mounted = true;
+    let active = true;
 
     api
       .get('/verify-token/' + token)
       .then(() => {
-        if (mounted) setLinkStatus('valid');
+        if (active) setLinkStatus('valid');
       })
       .catch((err) => {
-        if (mounted) {
+        if (active) {
           const msg = err.response?.data?.message || 'This reset link has expired or is invalid.';
           setLinkError(msg);
           setLinkStatus('invalid');
@@ -79,7 +80,7 @@ function ResetPassword() {
       });
 
     return () => {
-      mounted = false;
+      active = false;
     };
   }, [token]);
 
@@ -113,10 +114,10 @@ function ResetPassword() {
       <GlassFrame>
         <ResetBadge status="checking" />
         <div className="mt-3 text-center">
-          <h1 className="fw-bolder text-white mb-1" style={{ fontSize: '2rem' }}>
+          <h1 className="fw-bolder text-white mb-1" style={{ fontSize: 'clamp(1.5rem, 5vw, 2rem)' }}>
             Checking link
           </h1>
-          <p className="mb-4" style={{ color: '#d6c7c2' }}>
+          <p className="mb-4 small" style={{ color: '#d6c7c2' }}>
             Verifying your reset token...
           </p>
           <div className="spinner-border text-warning" role="status">
@@ -132,10 +133,10 @@ function ResetPassword() {
       <GlassFrame>
         <ResetBadge status="invalid" />
         <div className="mt-3 text-center">
-          <h1 className="fw-bolder text-white mb-1" style={{ fontSize: '2rem' }}>
+          <h1 className="fw-bolder text-white mb-1" style={{ fontSize: 'clamp(1.5rem, 5vw, 2rem)' }}>
             Link not valid
           </h1>
-          <p className="mb-3" style={{ color: '#d6c7c2' }}>
+          <p className="mb-3 small" style={{ color: '#d6c7c2' }}>
             This reset link may have expired
           </p>
         </div>
@@ -161,10 +162,10 @@ function ResetPassword() {
       <ResetBadge status="valid" />
 
       <div className="mt-3 text-center">
-        <h1 className="fw-bolder text-white mb-1" style={{ fontSize: '2.15rem' }}>
+        <h1 className="fw-bolder text-white mb-1" style={{ fontSize: 'clamp(1.6rem, 5.5vw, 2.15rem)' }}>
           Reset Password
         </h1>
-        <p className="mb-0 fw-medium" style={{ color: '#d6c7c2' }}>
+        <p className="mb-0 fw-medium small" style={{ color: '#d6c7c2' }}>
           Create a new password
         </p>
       </div>

@@ -4,7 +4,7 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const sendEmail = require('../utils/sendEmail');
 
-const TEN_MINUTES_MS = 10 * 60 * 1000;
+const RESET_EXPIRY_MS = 10 * 60 * 1000; // reset link stays valid for 10 mins
 
 exports.signup = async (req, res) => {
   try {
@@ -14,13 +14,13 @@ exports.signup = async (req, res) => {
       return res.status(400).json({ message: 'Please fill all the fields' });
     }
 
-    const existing = await User.findOne({ email });
-    if (existing) {
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
       return res.status(409).json({ message: 'User already exists' });
     }
 
-    const passwordHash = await bcrypt.hash(password, 10);
-    await User.create({ name, email, password: passwordHash });
+    const hashedPassword = await bcrypt.hash(password, 10);
+    await User.create({ name, email, password: hashedPassword });
 
     return res.status(201).json({ message: 'Signup successful, please login' });
   } catch (err) {
@@ -38,8 +38,8 @@ exports.login = async (req, res) => {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
-    const validPassword = await bcrypt.compare(password, user.password);
-    if (!validPassword) {
+    const passwordMatches = await bcrypt.compare(password, user.password);
+    if (!passwordMatches) {
       return res.status(401).json({ message: 'Invalid email or password' });
     }
 
@@ -60,19 +60,20 @@ exports.forgotPassword = async (req, res) => {
       return res.status(404).json({ message: 'User not found with this email' });
     }
 
-    const token = crypto.randomBytes(32).toString('hex');
-    user.resetToken = token;
-    user.resetTokenExpiry = Date.now() + TEN_MINUTES_MS;
+    // Save a one-time token and expiry time on the user record
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    user.resetToken = resetToken;
+    user.resetTokenExpiry = Date.now() + RESET_EXPIRY_MS;
     await user.save();
 
-    const resetUrl = `${process.env.CLIENT_URL}/reset-password/${token}`;
-    const mailBody = `
+    const resetLink = `${process.env.CLIENT_URL}/reset-password/${resetToken}`;
+    const emailHtml = `
       <h3>Password Reset</h3>
       <p>Click the link below to reset your password. It is valid for 10 minutes.</p>
-      <a href="${resetUrl}">${resetUrl}</a>
+      <a href="${resetLink}">${resetLink}</a>
     `;
 
-    await sendEmail(user.email, 'Password Reset Link', mailBody);
+    await sendEmail(user.email, 'Password Reset Link', emailHtml);
     return res.json({ message: 'Reset link sent to your email' });
   } catch (err) {
     console.error('Forgot password error:', err.code || err.message, err);

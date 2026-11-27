@@ -11,12 +11,12 @@ import GoldButton from '../components/GoldButton';
 import LoginSuccess from '../components/LoginSuccess';
 
 const loginGems = [
-  { style: { top: '22%', left: '8%', width: 96, height: 96 }, core: '#38f2ff', mid: '#0d8fd8', edge: '#06326b', rim: '#5ce8ff' },
+  { className: 'd-none d-sm-block', style: { top: '22%', left: '8%', width: 92, height: 92 }, core: '#38f2ff', mid: '#0d8fd8', edge: '#06326b', rim: '#5ce8ff' },
   { className: 'd-none d-md-block', style: { top: '42%', left: '17%', width: 64, height: 64 }, core: '#ff7aa2', mid: '#c42b63', edge: '#520c29', rim: '#ff9ebb' },
   { className: 'd-none d-md-block', style: { top: '14%', left: '61%', width: 112, height: 112 }, core: '#ffd166', mid: '#b87a1c', edge: '#452806', rim: '#ffe299' },
-  { style: { top: '24%', right: '8%', width: 80, height: 80 }, core: '#ff9e80', mid: '#bd533b', edge: '#4d1912', rim: '#ffc2ad' },
+  { className: 'd-none d-sm-block', style: { top: '24%', right: '8%', width: 78, height: 78 }, core: '#ff9e80', mid: '#bd533b', edge: '#4d1912', rim: '#ffc2ad' },
   { className: 'd-none d-md-block', style: { top: '46%', right: '18%', width: 96, height: 96 }, core: '#9d7bff', mid: '#5632c4', edge: '#220e61', rim: '#c2abff' },
-  { className: 'd-none d-md-block', style: { right: '8%', bottom: '26%', width: 56, height: 56 }, core: '#ffbe55', mid: '#b56e14', edge: '#422204', rim: '#ffd68a' },
+  { className: 'd-none d-lg-block', style: { right: '8%', bottom: '26%', width: 56, height: 56 }, core: '#ffbe55', mid: '#b56e14', edge: '#422204', rim: '#ffd68a' },
   { className: 'd-none d-md-block', style: { bottom: '12%', left: '19%', width: 128, height: 128 }, core: '#ff6b9d', mid: '#a82258', edge: '#420822', rim: '#ff99bc' },
   { className: 'd-none d-md-block', style: { right: '18%', bottom: '10%', width: 128, height: 128 }, core: '#b68cff', mid: '#6438b8', edge: '#271059', rim: '#d4b8ff' },
 ];
@@ -78,7 +78,7 @@ function Login() {
 
   return (
     <div
-      className="position-relative min-vh-100 d-flex align-items-center justify-content-center overflow-hidden px-3 py-4"
+      className="position-relative min-vh-100 d-flex align-items-center justify-content-center overflow-hidden px-3 py-4 py-md-5"
       style={{ background: bgStyle }}
     >
       <Cursor dotRef={dotRef} ringRef={ringRef} />
@@ -89,11 +89,11 @@ function Login() {
 
       <div
         ref={cardRef}
-        className="position-relative w-100 p-3 p-sm-4 glass-outer-frame"
+        className="position-relative w-100 p-2 p-sm-3 p-md-4 glass-outer-frame"
         style={{
           zIndex: 10,
           maxWidth: 490,
-          borderRadius: 34,
+          borderRadius: 32,
           '--mx': '50%',
           '--my': '20%',
           '--glint-opacity': 0,
@@ -102,16 +102,16 @@ function Login() {
         <div
           aria-hidden="true"
           className="position-absolute top-0 start-0 w-100 h-100 pointer-events-none"
-          style={{ background: borderStyle, borderRadius: 34, opacity: 0.85 }}
+          style={{ background: borderStyle, borderRadius: 32, opacity: 0.85 }}
         />
         <div
           aria-hidden="true"
           className="position-absolute top-0 start-0 w-100 h-100 pointer-events-none"
-          style={{ opacity: 'var(--glint-opacity)', background: glintStyle, borderRadius: 34 }}
+          style={{ opacity: 'var(--glint-opacity)', background: glintStyle, borderRadius: 32 }}
         />
 
         <div
-          className="position-relative overflow-hidden px-4 py-4 px-sm-5 glass-inner-blue"
+          className="position-relative overflow-hidden px-3 py-4 px-sm-4 px-md-5 glass-inner-blue"
           style={{ borderRadius: 22, zIndex: 1 }}
         >
           {loggedIn ? (
@@ -126,16 +126,16 @@ function Login() {
               >
                 <i
                   className="bi bi-box-arrow-in-right"
-                  style={{ fontSize: 40, color: '#f6dcc0' }}
+                  style={{ fontSize: 'clamp(1.8rem, 6vw, 2.5rem)', color: '#f6dcc0' }}
                   aria-hidden="true"
                 />
               </Badge>
 
               <div className="mt-3 text-center">
-                <h1 className="fw-bolder text-white mb-1" style={{ fontSize: '2.25rem' }}>
+                <h1 className="fw-bolder text-white mb-1" style={{ fontSize: 'clamp(1.65rem, 5.5vw, 2.25rem)' }}>
                   Login
                 </h1>
-                <p className="mb-0 fw-medium" style={{ color: '#cbd5e1' }}>
+                <p className="mb-0 fw-medium small" style={{ color: '#cbd5e1' }}>
                   Welcome back
                 </p>
               </div>

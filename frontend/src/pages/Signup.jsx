@@ -9,7 +9,7 @@ import GoldButton from '../components/GoldButton';
 
 function UserPlusIcon() {
   return (
-    <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
       <defs>
         <linearGradient id="avatarGold" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#fae0c3" />
@@ -72,10 +72,10 @@ function Signup() {
       </Badge>
 
       <div className="mt-3 text-center">
-        <h1 className="fw-bolder mb-1" style={{ fontSize: '2.15rem', color: '#f8fafc' }}>
+        <h1 className="fw-bolder mb-1" style={{ fontSize: 'clamp(1.6rem, 5.5vw, 2.15rem)', color: '#f8fafc' }}>
           Sign Up
         </h1>
-        <p className="mb-0 fw-medium" style={{ color: '#e6d6d0' }}>
+        <p className="mb-0 fw-medium small" style={{ color: '#e6d6d0' }}>
           Create your account
         </p>
       </div>

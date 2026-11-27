@@ -1,10 +1,10 @@
 function Badge({ size = 110, innerStyle = {}, children }) {
   return (
     <div
-      className="mx-auto rounded-circle d-flex align-items-center justify-content-center position-relative"
+      className="mx-auto rounded-circle d-flex align-items-center justify-content-center position-relative flex-shrink-0"
       style={{
-        width: size,
-        height: size,
+        width: `clamp(88px, 22vw, ${size}px)`,
+        height: `clamp(88px, 22vw, ${size}px)`,
         border: '3px solid #f2c89b',
         background: 'radial-gradient(circle at 30% 22%, #f7dcc0, #cf9562 54%, #8d532b)',
         boxShadow:
@@ -15,7 +15,7 @@ function Badge({ size = 110, innerStyle = {}, children }) {
         aria-hidden="true"
         className="position-absolute rounded-circle"
         style={{
-          inset: '8px',
+          inset: '7px',
           border: '1px solid rgba(245, 211, 172, 0.65)',
           boxShadow: 'inset 0 4px 10px rgba(0, 0, 0, 0.5)',
           ...innerStyle,

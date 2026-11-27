@@ -1,63 +1,64 @@
 import { useEffect } from 'react';
+
+// Updates card light glint and custom cursor only on fine pointer devices
 function useCursorGlint(cardRef, dotRef, ringRef) {
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return;
 
-    let x = window.innerWidth / 2;
-    let y = window.innerHeight / 2;
-    let ringX = x;
-    let ringY = y;
-    let overInteractive = false;
-    let visible = false;
-    let frameId;
+    let pointerX = window.innerWidth / 2;
+    let pointerY = window.innerHeight / 2;
+    let smoothX = pointerX;
+    let smoothY = pointerY;
+    let hoveringLinkOrButton = false;
+    let isInside = false;
+    let rafId;
 
-    const handleMove = (e) => {
-      x = e.clientX;
-      y = e.clientY;
-      visible = true;
-      overInteractive = Boolean(e.target.closest('button, a, input'));
+    const onPointerMove = (e) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      isInside = true;
+      hoveringLinkOrButton = Boolean(e.target.closest('button, a, input'));
 
       const card = cardRef.current;
       if (card) {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${x - rect.left}px`);
-        card.style.setProperty('--my', `${y - rect.top}px`);
+        const bounds = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${pointerX - bounds.left}px`);
+        card.style.setProperty('--my', `${pointerY - bounds.top}px`);
         card.style.setProperty('--glint-opacity', '1');
       }
     };
 
-    const handleLeave = () => {
-      visible = false;
+    const onPointerLeave = () => {
+      isInside = false;
       cardRef.current?.style.setProperty('--glint-opacity', '0');
     };
 
-    const animate = () => {
-    
-      ringX += (x - ringX) * 0.18;
-      ringY += (y - ringY) * 0.18;
+    const tick = () => {
+      smoothX += (pointerX - smoothX) * 0.18;
+      smoothY += (pointerY - smoothY) * 0.18;
 
       if (dotRef.current && ringRef.current) {
-        const opacity = visible ? '1' : '0';
-        const scale = overInteractive ? 1.55 : 1;
+        const opacity = isInside ? '1' : '0';
+        const scale = hoveringLinkOrButton ? 1.55 : 1;
 
         dotRef.current.style.opacity = opacity;
-        dotRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+        dotRef.current.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
 
         ringRef.current.style.opacity = opacity;
-        ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) scale(${scale})`;
+        ringRef.current.style.transform = `translate3d(${smoothX}px, ${smoothY}px, 0) translate(-50%, -50%) scale(${scale})`;
       }
 
-      frameId = requestAnimationFrame(animate);
+      rafId = requestAnimationFrame(tick);
     };
 
-    window.addEventListener('pointermove', handleMove, { passive: true });
-    document.addEventListener('pointerleave', handleLeave);
-    frameId = requestAnimationFrame(animate);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    document.addEventListener('pointerleave', onPointerLeave);
+    rafId = requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener('pointermove', handleMove);
-      document.removeEventListener('pointerleave', handleLeave);
-      cancelAnimationFrame(frameId);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.removeEventListener('pointerleave', onPointerLeave);
+      cancelAnimationFrame(rafId);
     };
   }, [cardRef, dotRef, ringRef]);
 }

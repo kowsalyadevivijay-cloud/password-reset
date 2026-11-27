@@ -13,7 +13,7 @@ function Field({
 
   return (
     <div className="d-flex flex-column gap-1">
-      <label htmlFor={props.id} className={`form-label mb-0 fw-medium ${labelClassName}`}>
+      <label htmlFor={props.id} className={`form-label mb-0 fw-medium small ${labelClassName}`}>
         {label}
       </label>
 
