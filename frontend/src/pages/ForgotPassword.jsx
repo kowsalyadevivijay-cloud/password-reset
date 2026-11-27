@@ -6,7 +6,7 @@ import Alert from '../components/Alert';
 import Cursor from '../components/Cursor';
 import Gem from '../components/Gem';
 
-const forgotGems = [
+const GEMS = [
   { style: { top: '14%', left: '7%', width: 96, height: 96 }, core: '#f04265', mid: '#b5173a', edge: '#4f081e', rim: '#ff7a95' },
   { className: 'd-none d-md-block', style: { top: '35%', left: '17%', width: 72, height: 72 }, core: '#599bff', mid: '#2454c7', edge: '#0e1e63', rim: '#8cc2ff' },
   { className: 'd-none d-md-block', style: { top: '8%', left: '61%', width: 126, height: 126 }, core: '#b85ce6', mid: '#7626b5', edge: '#2f0b59', rim: '#e2a8ff' },
@@ -17,13 +17,13 @@ const forgotGems = [
   { className: 'd-none d-md-block', style: { right: '18%', bottom: '7%', width: 146, height: 146 }, core: '#ab3ed9', mid: '#6a1ba3', edge: '#28074d', rim: '#d98cff' },
 ];
 
-const frameBorder =
+const FRAME_BORDER =
   'linear-gradient(125deg, rgba(255,255,255,0.45) 0%, rgba(255,190,120,0.35) 14%, rgba(130,225,255,0.38) 28%, rgba(215,150,255,0.28) 44%, transparent 62%, rgba(255,210,150,0.32) 78%, rgba(130,225,255,0.45) 92%, rgba(255,255,255,0.5) 100%)';
 
-const frameGlow =
+const FRAME_GLOW =
   'radial-gradient(280px circle at var(--mx) var(--my), rgba(255, 245, 232, 0.34), rgba(143, 227, 240, 0.14) 45%, transparent 75%)';
 
-function ShieldKeyBadge() {
+function ShieldKeyIcon() {
   return (
     <div
       className="mx-auto rounded-circle d-flex align-items-center justify-content-center"
@@ -67,11 +67,11 @@ function ShieldKeyBadge() {
   );
 }
 
-function ForgotPassword() {
+export default function ForgotPassword() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const cardRef = useRef(null);
   const dotRef = useRef(null);
@@ -79,24 +79,25 @@ function ForgotPassword() {
 
   useCursorGlint(cardRef, dotRef, ringRef);
 
-  async function handleSubmit(e) {
+  const onFormSubmit = async (e) => {
     e.preventDefault();
     setMessage('');
     setError('');
-    setLoading(true);
+    setSubmitting(true);
 
     try {
-      const res = await api.post('/forgot-password', { email });
-      setMessage(res.data?.message || 'Reset link sent to your email.');
+      const { data } = await api.post('/forgot-password', { email });
+      setMessage(data?.message || 'Reset link sent to your email.');
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          (err.request ? 'Unable to reach server. Check if backend is running.' : 'Something went wrong')
-      );
+      const serverMsg = err.response?.data?.message;
+      const fallbackMsg = err.request
+        ? 'Unable to reach server. Check if backend is running.'
+        : 'Something went wrong';
+      setError(serverMsg || fallbackMsg);
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
-  }
+  };
 
   return (
     <div
@@ -107,8 +108,8 @@ function ForgotPassword() {
     >
       <Cursor dotRef={dotRef} ringRef={ringRef} />
 
-      {forgotGems.map((gem, idx) => (
-        <Gem key={idx} {...gem} />
+      {GEMS.map((gem, index) => (
+        <Gem key={index} {...gem} />
       ))}
 
       <div
@@ -126,12 +127,12 @@ function ForgotPassword() {
         <div
           aria-hidden="true"
           className="position-absolute top-0 start-0 w-100 h-100 pointer-events-none"
-          style={{ background: frameBorder, borderRadius: 36, opacity: 0.85 }}
+          style={{ background: FRAME_BORDER, borderRadius: 36, opacity: 0.85 }}
         />
         <div
           aria-hidden="true"
           className="position-absolute top-0 start-0 w-100 h-100 pointer-events-none"
-          style={{ opacity: 'var(--glint-opacity)', background: frameGlow, borderRadius: 36 }}
+          style={{ opacity: 'var(--glint-opacity)', background: FRAME_GLOW, borderRadius: 36 }}
         />
 
         <div
@@ -139,11 +140,12 @@ function ForgotPassword() {
           style={{
             borderRadius: 24,
             zIndex: 1,
-            background: 'linear-gradient(168deg, rgba(224,186,152,0.9) 0%, rgba(198,158,128,0.82) 52%, rgba(148,166,184,0.72) 100%)',
+            background:
+              'linear-gradient(168deg, rgba(224,186,152,0.9) 0%, rgba(198,158,128,0.82) 52%, rgba(148,166,184,0.72) 100%)',
             border: '1px solid rgba(255,255,255,0.45)',
           }}
         >
-          <ShieldKeyBadge />
+          <ShieldKeyIcon />
 
           <div className="mt-3 text-center">
             <h1 className="fw-bolder mb-1" style={{ fontSize: '2.25rem', color: '#4c2817' }}>
@@ -154,7 +156,7 @@ function ForgotPassword() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-4 d-flex flex-column gap-3">
+          <form onSubmit={onFormSubmit} className="mt-4 d-flex flex-column gap-3">
             {message && <Alert type="success">{message}</Alert>}
             {error && <Alert type="error">{error}</Alert>}
 
@@ -180,8 +182,8 @@ function ForgotPassword() {
             </div>
 
             <div className="pt-2">
-              <button type="submit" disabled={loading} className="btn gold-btn w-100 py-3 fs-5 fw-semibold">
-                {loading ? 'Sending...' : 'Send Reset Link'}
+              <button type="submit" disabled={submitting} className="btn gold-btn w-100 py-3 fs-5 fw-semibold">
+                {submitting ? 'Sending...' : 'Send Reset Link'}
               </button>
             </div>
           </form>
@@ -196,5 +198,3 @@ function ForgotPassword() {
     </div>
   );
 }
-
-export default ForgotPassword;
