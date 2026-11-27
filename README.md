@@ -51,6 +51,6 @@ npm run dev
 * **🌐 Frontend (Netlify):** Base dir `frontend`, build `npm run build`, publish `dist`, set `VITE_API_URL` to Render URL. 
 ## 🔗 Links
 
-* **🐙 GitHub:** https://github.com/username/password-reset
-* **🌍 Frontend:** `<netlify-url>`
-* **⚡ Backend:** `<render-url>`
+* **🐙 GitHub:** https://github.com/kowsalyadevivijay-cloud/password-reset
+* **🌍 Frontend:** `<https://passwordflowreset.netlify.app>`
+* **⚡ Backend:** `<https://password-reset-ug7p.onrender.com>`
